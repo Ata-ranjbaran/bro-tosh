@@ -1,0 +1,298 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --tongue: #c12115;
+  --pupil: #fff;
+  --icing: #f2f2f2;
+  --stroke: #1a1a1a;
+}
+body {
+  --frosting: hsl(var(--frosting-hue, 0), 100%, 55%);
+  --lightness: 50;
+  --flame: 0;
+  --glow-hue: 40;
+  --glow-saturation: 50;
+  --glow-lightness: 35;
+  --glow-alpha: 0.4;
+  --transparency-alpha: 0;
+  --glow: hsla(var(--glow-hue), calc(var(--glow-saturation) * 1%), calc(var(--glow-lightness) * 1%), var(--glow-alpha));
+  --transparent: hsla(0, 0%, 0%, var(--transparency-alpha));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: hsl(180, 30%, calc(var(--lightness, 50) * 1%));
+}
+
+.whitespace { width: 7px; }
+
+.birthday-button {
+  position: relative;
+  transform: scale(0.6);
+  cursor: pointer;
+}
+
+.birthday-button__text {
+  position: absolute;
+  top: 0; left: 0; height: 100%; width: 100%;
+  display: flex; text-align: center; align-items: center; justify-content: center;
+  font-size: 1.5rem; font-family: sans-serif; font-weight: bold;
+}
+
+.birthday-button__text .char {
+  display: inline-block;
+  color: hsl(var(--hue, 0), calc(var(--char-sat, 0) * 1%), calc(var(--char-light, 0) * 1%));
+}
+
+/* ============ نور شمع (سایه دایره‌ای) ============ */
+.birthday-button:before {
+  content: '';
+  position: absolute;
+  height: 240px; width: 240px;
+  background: radial-gradient(var(--glow), var(--transparent) 30%), radial-gradient(var(--glow), var(--transparent) 50%);
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -70%) scale(calc(var(--flame) * 3));
+  z-index: 2;
+  filter: blur(15px);
+  opacity: var(--flame);
+}
+
+.birthday-button:after {
+  content: '';
+  height: 30px; width: 400px;
+  filter: blur(15px);
+  position: absolute;
+  background: radial-gradient(var(--glow), var(--transparent) 20%), radial-gradient(var(--glow), var(--transparent));
+  top: 100%; left: 50%;
+  transform: translate(-50%, -50%) scale(calc(var(--flame) * 1));
+  opacity: var(--flame);
+}
+
+.birthday-button__button {
+  width: 240px; height: 100px;
+  position: relative;
+  border: 0;
+  background: var(--icing);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.birthday-button__cake {
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translate(-50%, 0);
+  width: 289.5px;
+  display: none;
+}
+
+.cake__eye-body { fill: var(--stroke); }
+.cake__eye-pupil { fill: var(--pupil); }
+.cake__tongue { fill: var(--tongue); }
+.cake__mouth-opening { fill: var(--stroke); stroke: var(--stroke); }
+.cake__sprinkle { --sprinkle: hsl(var(--sprinkle-hue, 0), 100%, 75%); fill: var(--sprinkle); }
+.cake__frosting--start { fill: var(--frosting); }
+.cake__frosting--duplicate { fill: var(--frosting); }
+.candle__flame { opacity: var(--flame, 0); }
+.candle__flame-outer { fill: #ff711f; }
+.candle__flame-inner { fill: #edca1d; }
+.face__stroke { stroke: var(--stroke); }
+
+.cake__candle:nth-of-type(1) { --flame: 0; }
+.cake__candle:nth-of-type(2) { --flame: 0; }
+.cake__candle:nth-of-type(3) { --flame: 0; }
+
+label {
+  height: 44px; width: 44px;
+  position: fixed; bottom: 1rem; right: 1rem;
+  cursor: pointer;
+}
+label > svg {
+  position: absolute; height: 100%; width: 100%; top: 0; left: 0;
+}
+label path { fill: #476b6b; }
+label svg:nth-of-type(1) { display: none; }
+
+[type='checkbox'] {
+  height: 0; width: 0;
+  position: absolute; top: 0; left: 100%;
+}
+:checked ~ label svg:nth-of-type(1) { display: block; }
+:checked ~ label svg:nth-of-type(2) { display: none; }
+
+/* ============ متن راهنما ============ */
+.click-hint {
+  position: fixed; top: 15%; left: 50%; transform: translateX(-50%);
+  font-family: 'Vazirmatn', 'Arial', sans-serif; font-size: 1.6rem; font-weight: 700;
+  color: #fff; text-align: center; z-index: 999;
+  padding: 14px 32px; background: rgba(0, 0, 0, 0.45);
+  border-radius: 50px; border: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
+  text-shadow: 0 0 15px rgba(255, 107, 157, 0.9);
+  animation: hintPulse 1.8s ease-in-out infinite;
+  pointer-events: none; transition: opacity 0.5s ease;
+}
+.click-hint.hide { opacity: 0; }
+@keyframes hintPulse {
+  0%, 100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 20px rgba(255, 107, 157, 0.4); }
+  50% { transform: translateX(-50%) scale(1.06); box-shadow: 0 0 35px rgba(255, 107, 157, 0.8); }
+}
+
+/* ============ تایمر ============ */
+#countdown-timer {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  font-family: 'Vazirmatn', 'Arial', sans-serif; font-size: 2.5rem; font-weight: 900;
+  color: #fff; background: rgba(0, 0, 0, 0.6);
+  padding: 12px 35px; border-radius: 50px;
+  border: 2px solid rgba(255, 107, 157, 0.8);
+  box-shadow: 0 0 30px rgba(255, 107, 157, 0.6);
+  z-index: 9999; display: none; letter-spacing: 3px;
+  text-shadow: 0 0 15px rgba(255, 107, 157, 0.9);
+  animation: timerPulse 1s ease-in-out infinite;
+}
+@keyframes timerPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 107, 157, 0.4); }
+  50% { box-shadow: 0 0 40px rgba(255, 107, 157, 0.9); }
+}
+
+/* ============ پیام نهایی ============ */
+#final-message {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  font-family: 'Vazirmatn', 'Arial', sans-serif; font-size: 2.2rem; font-weight: 900;
+  color: #fff; text-align: center; line-height: 1.8;
+  padding: 40px 60px;
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.95), rgba(162, 155, 254, 0.95));
+  border-radius: 25px; border: 3px solid #ffd93d;
+  box-shadow: 0 0 60px rgba(255, 107, 157, 0.8), 0 20px 60px rgba(0, 0, 0, 0.5);
+  z-index: 10000; display: none;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+/* ============ قفل کردن کیک + ثابت نگه داشتن نور شمع ============ */
+body.cake-locked {
+  /* این مقادیر رو ثابت میکنیم که هیچوقت سیاه نشن */
+  --glow-hue: 40 !important;
+  --glow-saturation: 50 !important;
+  --glow-lightness: 35 !important;
+  --glow-alpha: 0.4 !important;
+  --transparency-alpha: 0 !important;
+}
+
+body.cake-locked .birthday-button {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 999999 !important;
+  position: relative !important;
+    pointer-events: none !important; /* <-- این خط اضافه شد */
+
+}
+
+body.cake-locked .birthday-button__cake {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+body.cake-locked .candle__flame {
+  opacity: 1 !important;
+}
+
+@media (max-width: 600px) {
+  .click-hint { font-size: 1.1rem; padding: 10px 22px; top: 12%; }
+  #countdown-timer { font-size: 1.8rem; padding: 10px 25px; top: 12px; }
+  #final-message { font-size: 1.5rem; padding: 30px 30px; width: 90%; }
+}
+
+
+/* ============ پاپ‌آپ تعاملی ============ */
+#interactive-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+#interactive-popup.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.popup-box {
+  background: linear-gradient(135deg, #2d1b69, #4a0e5c);
+  border: 3px solid #ffd93d;
+  border-radius: 25px;
+  padding: 40px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(255, 107, 157, 0.5);
+  transform: scale(0.8);
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+#interactive-popup.show .popup-box {
+  transform: scale(1);
+}
+
+.popup-text {
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 1.4rem;
+  color: #fff;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  min-height: 60px;
+  font-weight: 700;
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.popup-buttons button {
+  padding: 12px 40px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #6bcB77, #4CAF50);
+  color: #fff;
+  box-shadow: 0 5px 20px rgba(107, 203, 119, 0.5);
+}
+
+.btn-yes:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(107, 203, 119, 0.7);
+}
+
+.btn-no {
+  background: linear-gradient(135deg, #ff6b6b, #c0392b);
+  color: #fff;
+  box-shadow: 0 5px 20px rgba(255, 107, 107, 0.5);
+}
+
+.btn-no:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(255, 107, 107, 0.7);
+}
+
+/* مخفی کردن دکمه‌ها در حالت نهایی */
+.popup-box.final .popup-buttons button.btn-no {
+  display: none;
+}

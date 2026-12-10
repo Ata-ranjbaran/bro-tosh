@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎁 خاطره‌بازی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="memory.css">
+</head>
+<body>
+
+  <!-- ===== بخش اول: ویس ===== -->
+  <div id="voice-section" class="section active">
+    <div class="voice-container">
+      <div class="voice-icon">🎙️</div>
+      <h2 class="voice-title">یه چیزایی برات ضبط کردم...</h2>
+      <p class="voice-subtitle">گوش کن، بعدش سورپرایزت رو باز می‌کنی 😊</p>
+      
+      <div class="audio-wrapper">
+        <!-- مسیر ویس خودت رو اینجا بذار (مثلاً image/voice.mp3) -->
+        <audio id="myVoice" controls preload="auto">
+          <source src="image/voise.ogg" type="audio/mpeg">
+          مرورگر شما از پخش صدا پشتیبانی نمی‌کند.
+        </audio>
+      </div>
+
+      <button id="skipVoiceBtn" class="skip-btn">رد کردن ویس ⏭️</button>
+    </div>
+  </div>
+
+  <!-- ===== بخش دوم: خاطره‌بازی ===== -->
+  <div id="memory-section" class="section">
+    <div class="memory-header">
+      <h1 class="memory-title">🎁 خاطره‌بازی</h1>
+      <p class="memory-subtitle">روی هر باکس کلیک کن تا یه خاطره باز بشه</p>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-text"><span id="openedCount">0</span> از ۹ خاطره باز شده</p>
+    </div>
+
+    <div class="memory-grid" id="memoryGrid">
+      <!-- باکس‌ها با جاوااسکریپت ساخته می‌شن -->
+    </div>
+  </div>
+
+  <!-- ===== پاپ‌آپ خاطره ===== -->
+  <div id="memory-popup">
+    <div class="memory-popup-box">
+      <button class="close-popup" id="closePopup">✕</button>
+      <div class="popup-image-wrapper">
+        <img id="popupImage" src="" alt="خاطره" />
+      </div>
+      <h2 class="popup-memory-title" id="popupTitle"></h2>
+      <p class="popup-memory-text" id="popupText"></p>
+    </div>
+  </div>
+
+  <!-- ===== پیام پایانی ===== -->
+<div id="final-message-box">
+  <div class="final-box">
+    <div class="final-icon">🎉</div>
+    <h2 class="final-title">تولدت 16 سالگیت مبارک</h2>
+    <p class="final-text">
+      اوزاخ دان سعی الدیم بیدا قشح تولد دوزلدیم بیلوع و البته به یادماندنی و متفاوات که امیدوارم سویسن و پسندین اولا 😊🥳
+    </p>
+    <p class="final-text-sub">
+      کیک یادمینان چیخمیب ها ورجاخ سان 😶😂
+    </p>
+    <div class="final-hearts">🕺  💥  🕺  🎶  🕺</div>
+  </div>
+</div>
+
+  <script src="memory.js"></script>
+</body>
+</html>
